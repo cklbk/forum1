@@ -1,0 +1,20 @@
+backend:
+  name: turbo-github
+  repo: cklbk/forum1
+  branch: main
+  turbo_site_id: 72ed2654-c4c5-4f97-9a4f-c8b028c7ee36
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog Yazıları"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Yayın Tarihi", name: "date", widget: "datetime" }
+      - { label: "Kapak Görseli", name: "thumbnail", widget: "image", required: false }
+      - { label: "İçerik", name: "body", widget: "markdown" }
