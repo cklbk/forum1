@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#08090a">
 <meta name="description" content="BLACKLINE — Oyun, teknoloji, bilim ve topluluk forumu.">
 <title>BLACKLINE — Topluluk & Forum</title>
+<!-- Discourse Resmi Konu Listesi Scripti -->
+<script>
+  var s = document.createElement('script');
+  s.src = 'https://' + 'blackline.discourse.group' + '/javascripts/embed-topics.js';
+  document.head.appendChild(s);
+</script>
 <style>
 :root{--bg:#08090a;--panel:#111315;--panel2:#171a1c;--fg:#f2f2ed;--muted:#a1a5a5;--yellow:#ffd800;--cyan:#00b99a;--line:rgba(255,255,255,.12);--max:1200px}
 *{box-sizing:border-box}
@@ -40,7 +46,6 @@ nav a:hover{color:var(--yellow)}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
 .section-head h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:10px 0 0}
 
-/* Sabit Duyuru / Kategori Kartları */
 .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:48px}
 .topic-card{background:var(--panel);border:1px solid var(--line);padding:22px;transition:.2s}
 .topic-card:hover{border-color:rgba(255,216,0,.45);transform:translateY(-3px)}
@@ -48,12 +53,13 @@ nav a:hover{color:var(--yellow)}
 .topic-card h3{font-size:18px;margin:10px 0 8px;letter-spacing:-.02em}
 .topic-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
 
-/* Gömülü Forum Kutusu */
+/* Discourse Konu Listesi Kutusu */
 .forum-frame-wrap{background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
 .forum-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .forum-status{display:flex;align-items:center;gap:8px;color:var(--cyan);font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block}
-.forum-embed{width:100%;height:780px;border:0;display:block;background:#0b0d0e}
+.discourse-box{padding:24px;min-height:420px}
+d-topics-list{display:block;width:100%}
 
 footer{border-top:1px solid var(--line);padding:26px 0;color:#777f7e;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
 .footer-inner{display:flex;justify-content:space-between;gap:20px}
@@ -66,7 +72,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#777f7e;font-size:1
  .nav-cta{display:none}
  .topic-grid{grid-template-columns:1fr}
  .section-head{flex-direction:column;align-items:flex-start}
- .forum-embed{height:620px}
 }
 </style>
 </head>
@@ -80,7 +85,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#777f7e;font-size:1
       <a href="#forum">Canlı Forum</a>
       <a href="/admin">Yönetim Paneli</a>
     </nav>
-    <a href="#forum" class="nav-cta">Tartışmaya Katıl</a>
+    <a href="https://blackline.discourse.group/" target="_blank" rel="noopener" class="nav-cta">Yeni Konu Aç ↗</a>
     <button class="menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')">MENÜ</button>
   </div>
 </header>
@@ -91,8 +96,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#777f7e;font-size:1
     <h1>BLACK<span>LINE</span> FORUM</h1>
     <p>Oyun geliştirme, donanım, bilim, teknoloji ve dijital üretim üzerine fikir alışverişi ve topluluk tartışma alanı.</p>
     <div class="hero-actions">
-      <a href="#forum" class="btn btn-primary">Forumu Aç</a>
-      <a href="/admin" class="btn btn-ghost">İçerik Yönetimi (/admin)</a>
+      <a href="#forum" class="btn btn-primary">Son Konuları Gör</a>
+      <a href="https://blackline.discourse.group/" target="_blank" rel="noopener" class="btn btn-ghost">Foruma Git ↗</a>
     </div>
   </div>
 </section>
@@ -127,23 +132,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#777f7e;font-size:1
   <div class="wrap">
     <div class="section-kicker">CANLI AKIŞ</div>
     <div class="section-head">
-      <h2>Topluluk Tartışmaları</h2>
-      <a href="https://blackline.discourse.group/" target="_blank" rel="noopener" class="btn btn-ghost">Tam Ekranda Aç ↗</a>
+      <h2>Son Forum Konuları</h2>
+      <a href="https://blackline.discourse.group/" target="_blank" rel="noopener" class="btn btn-ghost">Tüm Forumu Aç ↗</a>
     </div>
 
     <div class="forum-frame-wrap">
       <div class="forum-bar">
-        <span class="forum-status"><span class="dot"></span> BLACKLINE DISCOURSE SUNUCUSU</span>
-        <span>https://blackline.discourse.group/</span>
+        <span class="forum-status"><span class="dot"></span> BLACKLINE DISCOURSE CANLI AKIŞ</span>
+        <span>blackline.discourse.group</span>
       </div>
-      <!-- Discourse Forum Yerleştirme Alanı -->
-      <iframe
-        class="forum-embed"
-        src="https://blackline.discourse.group/"
-        title="BLACKLINE Forum"
-        loading="lazy"
-        allow="clipboard-write">
-      </iframe>
+      <div class="discourse-box">
+        <!-- Discourse Resmi Gömülü Konu Listesi -->
+        <d-topics-list discourse-url="https://blackline.discourse.group/" per-page="10"></d-topics-list>
+      </div>
     </div>
   </div>
 </section>
