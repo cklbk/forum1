@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="BLACKLINE — Oyun, teknoloji, bilim ve dijital üretim.">
+<title>BLACKLINE — Dijital Üretim Stüdyosu</title>
+<style>
+:root{--bg:#08090a;--panel:#111315;--panel2:#171a1c;--fg:#f2f2ed;--muted:#a1a5a5;--yellow:#ffd800;--cyan:#00b99a;--line:rgba(255,255,255,.12);--max:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{height:76px;position:fixed;inset:0 0 auto;z-index:20;background:rgba(8,9,10,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:22px;font-weight:950;letter-spacing:.13em}.brand span{color:var(--yellow)}
+nav{display:flex;align-items:center;gap:30px}
+nav a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c6c8c6;transition:.2s}
+nav a:hover{color:var(--yellow)}
+.nav-cta{border:1px solid rgba(255,216,0,.55);padding:11px 16px;color:var(--yellow);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);padding:9px 12px}
+.hero{min-height:760px;height:100svh;max-height:980px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:76px;background:radial-gradient(ellipse at 50% 45%,rgba(0,185,154,.09),transparent 36%),radial-gradient(ellipse at 50% 55%,rgba(255,216,0,.055),transparent 58%),#08090a}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08090a 0%,transparent 20%,transparent 80%,#08090a 100%),linear-gradient(0deg,#08090a 0%,transparent 24%,transparent 78%,#08090a 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;pointer-events:none;margin-top:210px}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.hero h1{font-size:clamp(42px,7vw,88px);line-height:.95;letter-spacing:-.065em;margin:18px 0 16px;font-weight:950}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:560px;margin:0 auto;color:#b7babb;font-size:clamp(14px,1.6vw,17px);line-height:1.7}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--line);transition:.2s;cursor:pointer}
+.btn-primary{background:var(--yellow);border-color:var(--yellow);color:#090a0b}
+.btn-primary:hover{background:#fff08a;border-color:#fff08a;transform:translateY(-2px)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-tools{position:absolute;z-index:3;right:28px;bottom:30px;display:flex;gap:8px}
+.hero-tools button{background:rgba(8,9,10,.72);border:1px solid var(--line);color:#dfe1dc;padding:10px 13px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.hero-tools button:hover{border-color:var(--yellow);color:var(--yellow)}
+.scroll-note{position:absolute;left:30px;bottom:36px;z-index:3;color:#7c8382;font-size:10px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.section{padding:116px 0}
+.section-kicker{color:var(--cyan);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:800}
+.section h2{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 22px}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.intro-copy p{color:var(--muted);font-size:16px;line-height:1.9;max-width:620px}
+.intro-mark{min-height:310px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,216,0,.07),transparent 45%),linear-gradient(315deg,rgba(0,185,154,.08),transparent 50%),var(--panel);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.intro-mark:before,.intro-mark:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,216,0,.2);transform:rotate(45deg)}
+.intro-mark:after{width:170px;height:170px;border-color:rgba(0,185,154,.25)}
+.mark-word{font-size:clamp(38px,6vw,66px);font-weight:950;letter-spacing:.12em;z-index:1}.mark-word span{color:var(--yellow)}
+.projects{background:#0d0f10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+.section-head p{max-width:390px;color:var(--muted);line-height:1.7;font-size:14px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project{min-height:300px;padding:28px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.project:hover{transform:translateY(-5px);border-color:rgba(255,216,0,.5)}\n.project.featured-project{background:linear-gradient(135deg,rgba(255,216,0,.10),transparent 60%),var(--panel);border-color:rgba(255,216,0,.42)}\n.project.featured-project h3{color:var(--yellow)}\n.live-dot{float:right;color:var(--cyan);font-size:9px;letter-spacing:.08em}
+.project-num{font-size:11px;color:var(--cyan);letter-spacing:.2em}
+.project h3{font-size:26px;letter-spacing:-.04em;margin:0 0 12px}
+.project p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:300px}
+.project-tag{display:inline-block;margin-top:22px;color:var(--yellow);font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.project-shape{position:absolute;right:-25px;top:20px;width:130px;height:130px;border:1px solid rgba(255,216,0,.18);transform:rotate(45deg);pointer-events:none}
+.project:nth-child(2) .project-shape{border-color:rgba(0,185,154,.3);border-radius:50%;transform:none}
+.project:nth-child(3) .project-shape{border-color:rgba(255,255,255,.18);transform:rotate(20deg) skew(-15deg)}
+.statement{padding:100px 0;text-align:center;background:radial-gradient(ellipse at center,rgba(0,185,154,.08),transparent 60%)}
+.statement h2{max-width:900px;margin:18px auto;font-size:clamp(32px,5.3vw,64px);line-height:1.08;letter-spacing:-.055em}
+.statement h2 span{color:var(--yellow)}
+.statement p{color:var(--muted);max-width:560px;margin:0 auto;line-height:1.8}
+.contact{border-top:1px solid var(--line);padding:90px 0}
+.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.contact h2{font-size:clamp(32px,5vw,56px);margin:12px 0;letter-spacing:-.05em}
+.contact p{color:var(--muted);line-height:1.7}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#777f7e;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.footer-inner{display:flex;justify-content:space-between;gap:20px}
+.footer-brand{color:var(--fg);font-weight:900;letter-spacing:.16em}
+@media(max-width:800px){
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0b0d0e;border-bottom:1px solid var(--line);padding:22px 24px;flex-direction:column;align-items:flex-start;gap:22px}
+ nav.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+ .hero{min-height:700px}.hero-content{margin-top:250px}.hero-tools{right:14px;bottom:18px}.scroll-note{left:14px;bottom:22px}
+ .section{padding:80px 0}.intro-grid{grid-template-columns:1fr;gap:34px}.intro-mark{min-height:230px}
+ .section-head{display:block}.project-grid{grid-template-columns:1fr}.project{min-height:250px}
+ .contact-inner{display:block}.contact-inner .btn{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="BLACKLINE ana sayfa">BLACK<span>LINE</span></a>
+    <nav id="nav">
+      <a href="#top">Ana sayfa</a><a href="#about">Hakkımızda</a><a href="#projects">Projeler</a><a href="#contact">İletişim</a>
+    </nav>
+    <a class="nav-cta" href="#projects">Çalışmaları keşfet ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="c"></canvas>
+  <div class="hero-content wrap">
+    <div class="eyebrow">Dijital üretim • Oyun • Teknoloji</div>
+    <h1>ÇİZGİNİN <span>ÖTESİNDE.</span></h1>
+    <p>Fikirleri hikâyelere, hikâyeleri deneyimlere dönüştürüyoruz. Oyunlardan teknolojiye, animasyondan dijital kültüre.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">Projeleri keşfet <span>↗</span></a>
+      <a class="btn btn-ghost" href="#about">BLACKLINE hakkında</a>
+    </div>
+  </div>
+  <div class="scroll-note">Aşağı kaydır · Keşfet</div>
+  <div class="hero-tools"><button id="replay">↻ Yeniden oynat</button><button id="spin">Döndür: açık</button></div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap intro-grid">
+    <div class="intro-copy">
+      <div class="section-kicker">01 / Biz kimiz?</div>
+      <h2>Merakla başlar.<br><span style="color:var(--yellow)">Üretimle şekillenir.</span></h2>
+      <p>BLACKLINE; oyun, teknoloji, bilim kurgu ve dijital kültür etrafında içerikler ve yaratıcı projeler geliştiren bağımsız bir üretim markasıdır.</p>
+      <p>Amacımız yalnızca anlatmak değil; araştırmak, tasarlamak, denemek ve kendi dünyalarımızı inşa etmek.</p>
+    </div>
+    <div class="intro-mark"><div class="mark-word">BLACK<span>LINE</span></div></div>
+  </div>
+</section>
+
+<section class="section projects" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="section-kicker">02 / Üretim alanları</div><h2>Fikirden projeye.</h2></div>
+      <p>BLACKLINE çatısı altında farklı disiplinlerde geliştirilen içerikler, oyunlar ve deneysel çalışmalar.</p>
+    </div>
+    <div class="project-grid">
+      <a class="project featured-project" href="anadolu-efesi.html" aria-label="Anadolu Efesi 2002 proje sayfasını aç">
+        <div class="project-shape"></div><div class="project-num">01 — OYUN GELİŞTİRME <span class="live-dot">● OYNANABİLİR</span></div>
+        <div><h3>ANADOLU EFESİ: 2002</h3><p>2002 atmosferinde geçen, retro piksel görselli açık şehir macerası. Kemal'in hikâyesine katıl, şehri keşfet ve kendi yolunu çiz.</p><span class="project-tag">Oyunu incele ve oyna ↗</span></div>
+      </a>
+      <article class="project"><div class="project-shape"></div><div class="project-num">02 — BELGESEL & İÇERİK</div><div><h3>Oyun Kültürü</h3><p>Video oyunlarının dünyası, hikâyeleri, teknolojileri ve arka planları üzerine araştırma ve anlatılar.</p><span class="project-tag">YouTube · Araştırma · Anlatı</span></div></article>
+      <article class="project"><div class="project-shape"></div><div class="project-num">03 — OYUN GELİŞTİRME</div><div><h3>Kendi Dünyalarımız</h3><p>Özgün karakterler, evrenler, mekanikler ve oynanabilir deneyimler tasarlama çalışmaları.</p><span class="project-tag">Oyun · Tasarım · Prototip</span></div></article>
+      <article class="project"><div class="project-shape"></div><div class="project-num">04 — DİJİTAL DENEYİM</div><div><h3>Görsel Teknoloji</h3><p>3D animasyonlar, web deneyimleri, hareketli grafikler ve yeni anlatım biçimleri.</p><span class="project-tag">3D · Web · Animasyon</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <div class="section-kicker">BLACKLINE MANİFESTOSU</div>
+    <h2>Çizgide kalın.<br><span>Çizgiyi bozmayın.</span></h2>
+    <p>Merak etmeye, sorgulamaya ve üretmeye devam. Her proje yeni bir başlangıçtır.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div><div class="section-kicker">03 / İletişim</div><h2>Bir fikrin mi var?</h2><p>İş birlikleri, öneriler ve projeler hakkında iletişime geç.</p></div>
+    <a class="btn btn-primary" href="https://www.youtube.com/@blacklin3" target="_blank" rel="noopener">BLACKLINE YouTube <span>↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap footer-inner"><span class="footer-brand">BLACKLINE</span><span>© <span id="year"></span> BLACKLINE — Tüm hakları saklıdır.</span><span>ÇİZGİDE KALIN.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+
+const D={
+ yellow:[[48,48],[504,48],[748.8,292.8],[628.8,372.8],[494.4,238.4],[340.8,340.8]],
+ gray:[[48,560],[492,264],[612,384],[348,560]],
+ outer:[[48,1152],[324,600],[1152,48],[876,600]],
+ inner:[[166.61,1017.64],[359.68,631.5],[1033.39,182.36],[840.32,568.5]]
+};
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,1,5000);cam.position.set(0,0,1900);
+S.add(new THREE.AmbientLight(0xffffff,.65));
+const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(-600,800,1200);S.add(k);
+const k2=new THREE.DirectionalLight(0xffffff,.35);k2.position.set(800,-400,600);S.add(k2);
+const root=new THREE.Group();S.add(root);
+const mk=(pts,col,depth,z,rot180)=>{
+ const sh=new THREE.Shape();
+ pts.forEach((p,i)=>{const x=rot180?1200-p[0]:p[0],y=rot180?1200-p[1]:p[1];i?sh.lineTo(x-600,600-y):sh.moveTo(x-600,600-y)});
+ const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:6,bevelSize:4,bevelSegments:2});
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:.45,metalness:.15}));
+ m.userData.rest=new THREE.Vector3(0,0,z);root.add(m);return m;
+};
+const pieces=[],Y=0xffd800,G=0x737373;
+pieces.push(mk(D.yellow,Y,60,0,false),mk(D.yellow,Y,60,0,true));
+pieces.push(mk(D.gray,G,60,0,false),mk(D.gray,G,60,0,true));
+const green=mk(D.outer,0x00a070,70,0,false);
+const gc=green.geometry.attributes.position,cols=[];
+for(let i=0;i<gc.count;i++){const t=(gc.getY(i)+600)/1200;const c=new THREE.Color(0x007f80).lerp(new THREE.Color(0x00b06b),t);cols.push(c.r,c.g,c.b)}
+green.geometry.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));green.material.vertexColors=true;green.material.color.set(0xffffff);
+const core=mk(D.inner,0x050505,70,45,false);core.material.roughness=.3;core.material.metalness=.4;pieces.push(green,core);
+const rnd=a=>(Math.random()-.5)*a;
+pieces.forEach((p,i)=>{const dir=new THREE.Vector3(rnd(2),rnd(2),0).normalize();p.userData.from={pos:new THREE.Vector3(dir.x*1600+rnd(400),dir.y*1600+rnd(400),-900+rnd(600)),rot:new THREE.Euler(rnd(6),rnd(6),rnd(6))};p.userData.delay=i*.12});
+let t0=performance.now(),spin=true,mx=0,my=0,tx=0,ty=0;
+const ease=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const need=1500/Math.min(1,cam.aspect);cam.position.z=Math.max(1900,need*1.05);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+document.getElementById('replay').onclick=()=>{t0=performance.now()};
+const sb=document.getElementById('spin');sb.onclick=()=>{spin=!spin;sb.textContent='Döndür: '+(spin?'açık':'kapalı')};
+function frame(now){
+ const T=(now-t0)/1000;
+ pieces.forEach((p,i)=>{
+  const u=Math.min(1,Math.max(0,(T-p.userData.delay)/1.6)),e=ease(u),b=back(u);
+  p.position.lerpVectors(p.userData.from.pos,p.userData.rest,e);
+  p.position.z+=u>=1?(i===5?45:(i<2?40:(i<4?-30:0))):0;
+  p.rotation.set(p.userData.from.rot.x*(1-b),p.userData.from.rot.y*(1-b),p.userData.from.rot.z*(1-b));
+ });
+ mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+ const auto=spin&&T>2.4?Math.sin((T-2.4)*.7)*.55:0;
+ root.rotation.y=auto+mx*.45;root.rotation.x=my*.3+(spin&&T>2.4?Math.sin((T-2.4)*.5)*.08:0);
+ root.position.y=T>2.4?Math.sin(T*1.1)*14:0;
+ R.render(S,cam);requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

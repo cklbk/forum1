@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="Anadolu Efesi: 2002 — BLACKLINE tarafından geliştirilen retro açık şehir macerası.">
+<title>ANADOLU EFESİ: 2002 — BLACKLINE</title>
+<style>
+
+/* BLACKLINE SABİT ÜST MENÜ DÜZENİ */
+html {
+    scrollbar-gutter: stable;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 76px;
+    z-index: 9999;
+    background: rgba(8, 9, 10, 0.96);
+    border-bottom: 1px solid #292b30;
+}
+
+header .wrap,
+header .nav {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: block;
+    flex-shrink: 0;
+    margin-right: auto;
+    white-space: nowrap;
+    font-size: 22px;
+    font-weight: 950;
+    letter-spacing: 3px;
+}
+
+.brand span {
+    color: #e6bd37;
+}
+
+/* İçeriğin sabit menünün altında başlaması */
+main {
+    padding-top: 76px;
+}
+
+/* Mobil görünüm */
+@media (max-width: 600px) {
+    header .wrap,
+    header .nav {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+}
+
+:root{--bg:#08090a;--panel:#111315;--fg:#f2f2ed;--muted:#a1a5a5;--yellow:#ffd800;--cyan:#00b99a;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:rgba(8,9,10,.92)}
+.nav{display:flex;justify-content:space-between;align-items:center;width:100%}.brand{font-weight:950;letter-spacing:.14em;font-size:21px}.brand span{color:var(--yellow)}
+.back{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c5c8c5}.back:hover{color:var(--yellow)}
+.hero{padding:78px 0 54px;background:radial-gradient(ellipse at 75% 20%,rgba(0,185,154,.12),transparent 42%),radial-gradient(ellipse at 15% 65%,rgba(255,216,0,.08),transparent 45%)}
+.kicker{color:var(--cyan);font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(38px,7vw,76px);letter-spacing:-.065em;line-height:.98;margin:18px 0 16px;font-weight:950}
+h1 span{color:var(--yellow)}.subtitle{font-size:clamp(16px,2vw,20px);color:#c3c7c4;max-width:760px;line-height:1.7;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.pill{border:1px solid var(--line);padding:9px 12px;color:#c9ceca;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.play-section{padding:18px 0 76px}.play-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:14px}
+.play-head h2{font-size:19px;margin:0;letter-spacing:-.02em}.play-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#111315;color:var(--fg);padding:11px 14px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#08090a}.btn:hover{border-color:var(--yellow)}
+.game-shell{border:1px solid rgba(255,216,0,.35);background:#05060c;box-shadow:0 20px 70px rgba(0,0,0,.45);overflow:hidden}
+.game-frame{display:block;width:100%;height:min(78vh,820px);min-height:560px;border:0;background:#05060c}
+.frame-note{display:flex;justify-content:space-between;gap:15px;padding:11px 14px;background:#101213;border-top:1px solid var(--line);font-size:10px;color:#a5aaa7}
+.comments{padding:58px 0 70px;border-top:1px solid var(--line)}.comments-head{margin-bottom:25px}.comments-head p{color:var(--muted);font-size:13px;line-height:1.7;max-width:700px}.giscus-wrap{background:#111315;border:1px solid var(--line);border-radius:10px;padding:22px;min-height:180px}.giscus{max-width:100%}.info{padding:70px 0;border-top:1px solid var(--line)}.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:13px 0 18px}.desc{color:var(--muted);font-size:15px;line-height:1.9;max-width:720px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.feature{background:var(--panel);border:1px solid var(--line);padding:15px}.feature b{display:block;color:var(--yellow);font-size:12px;margin-bottom:7px}.feature span{font-size:12px;line-height:1.6;color:var(--muted)}
+.controls{background:var(--panel);border:1px solid var(--line);padding:22px}.controls h3{margin:0 0 15px;font-size:16px}.keyrow{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}kbd{font:11px ui-monospace,monospace;color:var(--yellow);border:1px solid #555;padding:4px 7px;background:#08090a}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#7f8582;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.foot{display:flex;justify-content:space-between;gap:15px}
+@media(max-width:760px){.hero{padding:55px 0 35px}.play-head{align-items:flex-start;flex-direction:column}.game-frame{height:70vh;min-height:520px}.info-grid{grid-template-columns:1fr;gap:25px}.feature-list{grid-template-columns:1fr 1fr}.frame-note{flex-direction:column}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">BLACK<span>LINE</span></a><a class="back" href="index.html#projects">← Tüm projelere dön</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="kicker">BLACKLINE ORIGINAL GAME PROJECT · 01</div>
+<h1>ANADOLU <span>EFESİ</span><br>— 2002 —</h1>
+<p class="subtitle">Şehrin sokakları, kendi hikâyen. 2002 atmosferinde geçen retro piksel görselli açık şehir macerasında Kemal'in yolculuğuna katıl.</p>
+<div class="meta"><span class="pill">Açık şehir / Macera</span><span class="pill">Retro piksel grafik</span><span class="pill">Tek oyunculu</span><span class="pill">Tarayıcı oyunu</span></div>
+</div></section>
+<section class="play-section"><div class="wrap">
+<div class="play-head"><div><h2>Oyunu oyna</h2><p>Oyun aşağıdaki alana yüklenir. Başlamak için oyun ekranındaki menüyü kullan.</p></div>
+<div class="actions"><button class="btn" id="reload">↻ Oyunu yenile</button><button class="btn primary" id="fullscreen">⛶ Tam ekran</button></div></div>
+<div class="game-shell"><iframe class="game-frame" id="game" src="anadolu_efesi.html" title="Anadolu Efesi: 2002 oyun ekranı" allow="fullscreen; autoplay" allowfullscreen></iframe><div class="frame-note"><span>ANADOLU EFESİ: 2002 · Oyun penceresi</span><span>Kontroller için oyun içindeki başlangıç ekranına bak.</span></div></div>
+</div></section>
+<section class="comments"><div class="wrap">
+<div class="comments-head"><div class="kicker">BLACKLINE COMMUNITY</div><h2>Oyuncu yorumları</h2><p>Oyunu denedin mi? Görüşlerini, önerilerini ve karşılaştığın sorunları burada paylaş. Yorum yazmak ve yanıt vermek için GitHub hesabınla giriş yapabilirsin.</p></div>
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+  data-repo="cklbk/blackline-forum"
+  data-repo-id="R_kgDOWP60Kw"
+  data-category="General"
+  data-category-id="DIC_kwDOWP60K84DNPkh"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="dark"
+  data-lang="tr"
+  crossorigin="anonymous"
+  async>
+</script>
+</div>
+</div></section>
+<section class="info"><div class="wrap info-grid">
+<div><div class="kicker">PROJE HAKKINDA</div><h2>2002'ye geri dön.</h2>
+<p class="desc">Anadolu Efesi: 2002, oyuncuyu kendine özgü bir şehir atmosferine taşıyan, hikâye görevleri ve serbest keşif üzerine kurulu bir oyun projesidir. Şehirde dolaş, karakterlerle karşılaş, görevleri tamamla ve yolculuğunu kendi temponla sürdür.</p>
+<div class="feature-list">
+<div class="feature"><b>Şehri keşfet</b><span>Sokaklar, mahalleler ve farklı şehir bölgeleri arasında dolaş.</span></div>
+<div class="feature"><b>Hikâyeyi takip et</b><span>Kemal'in yolculuğuna eşlik eden görevleri deneyimle.</span></div>
+<div class="feature"><b>Serbest dolaşım</b><span>Görevler dışında şehri keşfet ve çevreyle etkileşime geç.</span></div>
+<div class="feature"><b>Dönemin atmosferi</b><span>Retro görsel dil ve 2002'yi çağrıştıran şehir havası.</span></div>
+</div></div>
+<aside class="controls"><h3>Kontroller</h3>
+<div class="keyrow"><span>Hareket ve etkileşim</span><kbd>Oyun içi talimatlar</kbd></div>
+<div class="keyrow"><span>Duraklatma / menü</span><kbd>ESC</kbd></div>
+<div class="keyrow"><span>Tam ekran</span><kbd>⛶</kbd></div>
+<p class="desc" style="font-size:12px;margin-top:17px">Oyun farklı kontrol seçenekleri ve ayarlar içerebilir. En güncel tuş açıklamaları oyun içindeki başlangıç ve ayarlar ekranında gösterilir.</p>
+</aside>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>BLACKLINE · OYUN GELİŞTİRME</span><span>© <span id="year"></span> BLACKLINE</span><a href="index.html#projects">PROJELERE DÖN ↑</a></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const frame=document.getElementById('game');
+document.getElementById('reload').addEventListener('click',()=>{frame.src=frame.src;});
+document.getElementById('fullscreen').addEventListener('click',async()=>{
+ try{if(frame.requestFullscreen)await frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen();}
+ catch(e){alert('Tam ekran açılamadı. Oyunun içine tıklayıp oyun menüsündeki tam ekran seçeneğini kullanabilirsin.');}
+});
+</script>
+</body>
+</html>
