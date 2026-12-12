@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="BLACKLINE Oyun Kutusu - Özgün oyunlar ve dijital dünyalar.">
+<title>Oyun Kutusu — BLACKLINE</title>
+
+<style>
+:root{
+  --bg:#08090a;
+  --panel:#111416;
+  --fg:#f2f2ed;
+  --muted:#929a98;
+  --yellow:#ffd800;
+  --cyan:#00b99a;
+  --line:rgba(255,255,255,.1);
+  --max:1380px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+
+/* HEADER */
+header{
+  height:76px;position:sticky;top:0;z-index:30;
+  background:rgba(8,9,10,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-size:21px;font-weight:950;letter-spacing:.13em;
+}
+.brand-logo{width:37px;height:37px}
+.brand span{color:var(--yellow)}
+nav{display:flex;align-items:center;gap:30px}
+nav a{
+  color:#b7bfbd;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;transition:.2s;
+}
+nav a:hover{color:var(--yellow)}
+.nav-cta{
+  padding:11px 16px;border:1px solid rgba(255,216,0,.45);
+  color:var(--yellow);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.menu-btn{
+  display:none;background:transparent;color:white;
+  border:1px solid var(--line);padding:9px 12px;cursor:pointer;
+}
+
+/* INTRO */
+.page-intro{
+  padding:65px 0 38px;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse at 80% 0%,rgba(0,185,154,.09),transparent 40%),#08090a;
+}
+.breadcrumb{
+  color:#7d8885;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:25px;
+}
+.breadcrumb span{color:var(--cyan)}
+.intro-row{
+  display:flex;justify-content:space-between;align-items:end;gap:30px;
+}
+.intro-title h1{
+  margin:0;font-size:clamp(42px,6vw,76px);
+  line-height:.95;letter-spacing:-.075em;font-weight:1000;
+}
+.intro-title h1 span{color:var(--yellow)}
+.intro-title p{
+  max-width:550px;color:#a8b0ad;font-size:13px;
+  line-height:1.8;margin:18px 0 0;
+}
+.library-count{
+  border-left:2px solid var(--yellow);padding-left:16px;
+  color:#aeb6b3;font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;white-space:nowrap;
+}
+.library-count strong{
+  display:block;color:white;font-size:24px;
+  letter-spacing:-.04em;margin-bottom:5px;
+}
+
+/* LIBRARY */
+.library{padding:45px 0 110px}
+.library-top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;margin-bottom:22px;
+}
+.section-title{font-size:17px;font-weight:850;letter-spacing:-.03em}
+.section-title span{
+  color:var(--cyan);font-size:10px;letter-spacing:.15em;
+  display:block;margin-bottom:8px;
+}
+.sort-label{
+  color:#737d7a;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+
+/* TOOLBAR */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:27px;flex-wrap:wrap;
+}
+.search{position:relative;flex:1;max-width:360px}
+.search input{
+  width:100%;height:42px;padding:0 15px 0 40px;
+  background:#111517;border:1px solid var(--line);
+  color:white;outline:none;font-size:12px;
+}
+.search input:focus{border-color:var(--cyan)}
+.search input::placeholder{color:#68716f}
+.search-icon{
+  position:absolute;left:14px;top:50%;
+  transform:translateY(-50%);color:#7f8986;font-size:17px;
+}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{
+  padding:10px 13px;border:1px solid var(--line);
+  background:transparent;color:#aab2af;font-size:9px;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:.2s;
+}
+.filter:hover{color:var(--cyan);border-color:var(--cyan)}
+.filter.active{
+  background:var(--yellow);border-color:var(--yellow);
+  color:#08090a;font-weight:900;
+}
+
+/* GAME GRID */
+.game-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:17px;align-items:start;
+}
+.game-card{
+  min-width:0;background:#111416;
+  border:1px solid rgba(255,255,255,.09);
+  transition:.25s;overflow:hidden;
+}
+.game-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,216,0,.55);background:#171c1e;
+}
+.poster{
+  position:relative;width:100%;aspect-ratio:2/3;
+  overflow:hidden;background:#191e20;
+}
+.poster img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;transition:transform .5s;
+}
+.game-card:hover .poster img{transform:scale(1.045)}
+.poster:after{
+  content:"";position:absolute;inset:45% 0 0;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));
+  pointer-events:none;
+}
+.poster-status{
+  position:absolute;z-index:2;left:9px;top:9px;
+  padding:7px 9px;background:rgba(0,0,0,.78);
+  border:1px solid rgba(255,255,255,.18);
+  color:#e9eeeb;font-size:8px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.poster-status:before{
+  content:"";display:inline-block;width:6px;height:6px;
+  margin-right:6px;border-radius:50%;
+  background:#00d69d;box-shadow:0 0 8px #00d69d;
+}
+.poster-status.development:before{
+  background:#ffd800;box-shadow:0 0 8px #ffd800;
+}
+.game-details{padding:13px 12px 14px}
+.game-category{
+  color:var(--cyan);font-size:8px;font-weight:850;
+  letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;
+}
+.game-details h3{
+  margin:0;font-size:15px;line-height:1.25;
+  letter-spacing:-.035em;font-weight:850;
+}
+.game-details p{
+  color:#929b98;font-size:10px;line-height:1.6;
+  margin:8px 0 13px;min-height:48px;
+}
+.game-footer{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:8px;padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.game-type{
+  color:#7d8784;font-size:9px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.game-link{
+  color:var(--yellow);font-size:9px;font-weight:850;
+  letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+}
+.game-link:hover{color:white}
+
+/* FUTURE CARD */
+.future-card{
+  border:1px dashed rgba(255,255,255,.13);
+  background:rgba(255,255,255,.015);min-width:0;
+}
+.future-poster{
+  aspect-ratio:2/3;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:13px;
+  background:radial-gradient(ellipse at center,rgba(0,185,154,.09),transparent 60%),linear-gradient(145deg,#151a1c,#0d1011);
+  color:#626d69;
+}
+.future-icon{
+  width:42px;height:42px;border:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:center;align-items:center;
+  font-size:22px;color:#87918d;
+}
+.future-poster span{
+  font-size:9px;letter-spacing:.17em;text-transform:uppercase;
+}
+.future-info{padding:13px 12px}
+.future-info h3{color:#929c98;font-size:13px;margin:0;font-weight:700}
+.future-info p{color:#626d69;font-size:9px;margin:7px 0 0;line-height:1.6}
+
+/* EMPTY SEARCH */
+.empty{
+  display:none;padding:55px 20px;text-align:center;
+  border:1px solid var(--line);color:var(--muted);
+}
+.empty h3{color:white;font-size:19px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);padding:25px 0;
+  color:#737d79;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.footer-inner{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.footer-brand{color:white;font-weight:950;letter-spacing:.16em}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  nav{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    padding:22px 30px;background:#0b0d0e;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:22px;
+  }
+  nav.open{display:flex}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .intro-row{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:580px){
+  .wrap{width:calc(100% - 30px)}
+  .page-intro{padding:48px 0 32px}
+  .library{padding:35px 0 75px}
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .game-details{padding:11px 9px}
+  .game-details h3{font-size:13px}
+  .game-details p{font-size:9px}
+  .poster-status{font-size:7px;left:6px;top:6px}
+  .library-top{align-items:flex-start;flex-direction:column}
+  .toolbar{align-items:stretch;flex-direction:column}
+  .search{max-width:none}
+  .filters{display:grid;grid-template-columns:repeat(2,1fr)}
+  .filter{padding:10px 5px}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:350px){
+  .game-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="BLACKLINE ana sayfa">
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+        <polygon points="20,25 385,25 612,262 490,348 394,244 292,315" fill="#FFD600"/>
+        <polygon points="980,975 615,975 388,738 510,652 606,756 708,685" fill="#FFD600"/>
+        <polygon points="394,262 475,358 234,512 20,512" fill="#737576"/>
+        <polygon points="606,738 525,642 766,488 980,488" fill="#737576"/>
+        <polygon points="938,68 725,478 273,774 62,932 275,522 727,226" fill="#008C5E"/>
+        <polygon points="866,143 696,464 294,728 134,857 304,536 706,272" fill="#050505"/>
+      </svg>
+      BLACK<span>LINE</span>
+    </a>
+
+    <nav id="nav">
+      <a href="index.html">Ana sayfa</a>
+      <a href="index.html#about">Hakkımızda</a>
+      <a href="index.html#projects">Projeler</a>
+      <a href="index.html#contact">İletişim</a>
+    </nav>
+
+    <a class="nav-cta" href="#games">Oyunları keşfet ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="page-intro">
+  <div class="wrap">
+    <div class="breadcrumb">BLACKLINE <span>/</span> OYUN KUTUSU</div>
+
+    <div class="intro-row">
+      <div class="intro-title">
+        <h1>OYUN <span>KUTUSU.</span></h1>
+        <p>
+          BLACKLINE'ın oyun koleksiyonu. Özgün dünyaları keşfet,
+          yeni maceralara katıl ve oyun arşivimizi incele.
+        </p>
+      </div>
+
+      <div class="library-count">
+        <strong>04</strong>
+        OYUN PROJESİ
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="library" id="games">
+  <div class="wrap">
+
+    <div class="library-top">
+      <div class="section-title">
+        <span>BLACKLINE GAME LIBRARY</span>
+        Oyun koleksiyonu
+      </div>
+      <div class="sort-label">Koleksiyon / 2026</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-icon">⌕</span>
+        <input id="gameSearch" type="search" placeholder="Oyun ara..." autocomplete="off">
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">Tüm oyunlar</button>
+        <button class="filter" data-filter="playable">Prototip</button>
+        <button class="filter" data-filter="development">Geliştirme aşamasında</button>
+      </div>
+    </div>
+
+    <div class="game-grid" id="gameGrid">
+
+      <!-- 1. ANADOLU EFESİ -->
+      <article class="game-card" data-title="Anadolu Efesi 2002" data-status="playable">
+        <a href="anadolu-efesi.html">
+          <div class="poster">
+            <img src="assets/images/anadoluefesi2002.jpg" alt="Anadolu Efesi: 2002 oyun afişi">
+            <span class="poster-status">Prototip</span>
+          </div>
+          <div class="game-details">
+            <div class="game-category">BLACKLINE ORIGINAL</div>
+            <h3>Anadolu Efesi: 2002</h3>
+            <p>2002 atmosferinde geçen retro piksel görselli açık şehir macerası. Kemal'in hikâyesi.</p>
+            <div class="game-footer">
+              <span class="game-type">Macera</span>
+              <span class="game-link">İncele ↗</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 2. ŞAFAK HATTI -->
+      <article class="game-card" data-title="Şafak Hattı" data-status="development">
+        <div class="poster">
+          <div class="future-poster" style="height:100%;aspect-ratio:auto;">
+            <div class="future-icon">✦</div>
+            <span>ŞAFAK HATTI</span>
+          </div>
+          <span class="poster-status development">Geliştiriliyor</span>
+        </div>
+        <div class="game-details">
+          <div class="game-category">2D ACTION PLATFORM</div>
+          <h3>Şafak Hattı</h3>
+          <p>Türk askeriyle düşman örgütün mevzilerine ilerle. Contra ve Mario esintili aksiyon-platform macerası.</p>
+          <div class="game-footer">
+            <span class="game-type">Aksiyon</span>
+            <span class="game-link">Yakında</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. ADALETİN PENÇESİ -->
+      <article class="game-card" data-title="Adaletin Pençesi" data-status="development">
+        <div class="poster">
+          <div class="future-poster" style="height:100%;aspect-ratio:auto;">
+            <div class="future-icon">✦</div>
+            <span>ADALETİN PENÇESİ</span>
+          </div>
+          <span class="poster-status development">Geliştiriliyor</span>
+        </div>
+        <div class="game-details">
+          <div class="game-category">RETRO BOOMER SHOOTER</div>
+          <h3>Adaletin Pençesi</h3>
+          <p>1978 Türkiye'sinde geçen, Yeşilçam atmosferli retro polis aksiyon oyunu.</p>
+          <div class="game-footer">
+            <span class="game-type">Aksiyon</span>
+            <span class="game-link">Yakında</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. ASFALT ALEVİ -->
+      <article class="game-card" data-title="Asfalt Alevi" data-status="development">
+        <div class="poster">
+          <div class="future-poster" style="height:100%;aspect-ratio:auto;">
+            <div class="future-icon">✦</div>
+            <span>ASFALT ALEVİ</span>
+          </div>
+          <span class="poster-status development">Geliştiriliyor</span>
+        </div>
+        <div class="game-details">
+          <div class="game-category">3D ARCADE RACING</div>
+          <h3>Asfalt Alevi</h3>
+          <p>Türkiye yollarında geçen, farklı otomobiller ve yarış modları içeren 3D arcade yarış oyunu.</p>
+          <div class="game-footer">
+            <span class="game-type">Yarış</span>
+            <span class="game-link">Yakında</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. YENİ OYUN ALANI -->
+      <div class="future-card">
+        <div class="future-poster">
+          <div class="future-icon">+</div>
+          <span>Yakında</span>
+        </div>
+        <div class="future-info">
+          <h3>Yeni oyun</h3>
+          <p>Yeni bir BLACKLINE oyunu burada yer alacak.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="empty" id="empty">
+      <h3>Oyun bulunamadı.</h3>
+      <p>Başka bir arama kelimesi deneyebilirsin.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-brand">BLACKLINE</span>
+    <span>© <span id="year"></span> BLACKLINE — Tüm hakları saklıdır.</span>
+    <a href="index.html">Ana sayfaya dön ↗</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+
+menuBtn.addEventListener('click',()=>{
+  nav.classList.toggle('open');
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    nav.classList.remove('open');
+  });
+});
+
+/* GAME SEARCH */
+const search=document.getElementById('gameSearch');
+const filterButtons=document.querySelectorAll('.filter');
+const cards=[...document.querySelectorAll('.game-card')];
+const empty=document.getElementById('empty');
+
+let activeFilter='all';
+
+function filterGames(){
+  const term=search.value.trim().toLocaleLowerCase('tr');
+  let visible=0;
+
+  cards.forEach(card=>{
+    const title=(card.dataset.title||'').toLocaleLowerCase('tr');
+    const status=card.dataset.status;
+    const matchesText=title.includes(term);
+    const matchesFilter=activeFilter==='all'||status===activeFilter;
+    const show=matchesText&&matchesFilter;
+
+    card.style.display=show?'block':'none';
+    if(show) visible++;
+  });
+
+  empty.style.display=visible===0?'block':'none';
+}
+
+search.addEventListener('input',filterGames);
+
+filterButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    filterButtons.forEach(item=>item.classList.remove('active'));
+    button.classList.add('active');
+    activeFilter=button.dataset.filter;
+    filterGames();
+  });
+});
+</script>
+
+</body>
+</html>
