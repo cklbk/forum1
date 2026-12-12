@@ -8,7 +8,7 @@
 <meta name="description" content="BLACKLINE Forum - Oyun, teknoloji, bilim ve dijital kültür üzerine topluluk tartışmaları.">
 <title>Forum — BLACKLINE</title>
 
-<!-- BLACKLINE: https://blacklin3.netlify.app/ -->
+<!-- BLACKLINE -->
 <!-- Discourse konu listesi -->
 <script src="https://blackline.discourse.group/javascripts/embed-topics.js"></script>
 
@@ -152,12 +152,22 @@ nav a:hover{color:var(--yellow)}
   line-height:1.7;margin:0 0 22px;
 }
 .discourse-container{
-  width:100%;min-height:180px;
-  overflow-wrap:anywhere;
+  width:100%;min-height:220px;
+  overflow:hidden;
 }
+
+/* Discourse tarafından oluşturulan iframe */
 d-topics-list{
-  display:block;width:100%;
-  color:var(--fg);font-size:13px;
+  display:block;
+  width:100%;
+  min-height:220px;
+}
+d-topics-list iframe{
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  border:0!important;
+  min-height:220px;
 }
 
 /* BOTTOM CTA */
