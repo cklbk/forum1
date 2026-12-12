@@ -8,10 +8,6 @@
 <meta name="description" content="BLACKLINE Forum - Oyun, teknoloji, bilim ve dijital kültür üzerine topluluk tartışmaları.">
 <title>Forum — BLACKLINE</title>
 
-<!-- BLACKLINE -->
-<!-- Discourse konu listesi -->
-<script src="https://blackline.discourse.group/javascripts/embed-topics.js"></script>
-
 <style>
 :root{
   --bg:#08090a;
@@ -116,7 +112,8 @@ nav a:hover{color:var(--yellow)}
   display:inline-flex;align-items:center;justify-content:center;
   gap:8px;padding:12px 16px;background:var(--yellow);
   color:#08090a;font-size:10px;font-weight:900;
-  letter-spacing:.08em;text-transform:uppercase;transition:.2s;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:.2s;border:0;cursor:pointer;
 }
 .forum-button:hover{
   background:#fff;color:#08090a;transform:translateY(-2px);
@@ -151,24 +148,160 @@ nav a:hover{color:var(--yellow)}
   color:#929b98;font-size:11px;
   line-height:1.7;margin:0 0 22px;
 }
-.discourse-container{
-  width:100%;min-height:220px;
-  overflow:hidden;
-}
 
-/* Discourse tarafından oluşturulan iframe */
-d-topics-list{
-  display:block;
-  width:100%;
-  min-height:220px;
+/* TOPIC LIST */
+.topic-list{
+  display:flex;
+  flex-direction:column;
+  gap:0;
 }
-d-topics-list iframe{
-  display:block;
-  width:100%!important;
-  max-width:100%!important;
-  border:0!important;
-  min-height:220px;
+.topic-card{
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) auto;
+  gap:17px;
+  align-items:center;
+  padding:21px 13px;
+  border-bottom:1px solid var(--line);
+  transition:.2s;
+  cursor:pointer;
 }
+.topic-card:first-child{border-top:1px solid var(--line)}
+.topic-card:hover{
+  background:rgba(255,255,255,.025);
+  padding-left:19px;
+}
+.topic-avatar{
+  width:44px;height:44px;border-radius:50%;
+  object-fit:cover;background:#202728;
+  border:1px solid rgba(255,255,255,.1);
+}
+.topic-main{min-width:0}
+.topic-category{
+  color:var(--cyan);font-size:9px;
+  font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:7px;
+}
+.topic-title{
+  color:#f2f2ed;font-size:15px;
+  font-weight:850;line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.topic-excerpt{
+  color:#8e9995;font-size:11px;
+  line-height:1.65;margin-top:7px;
+}
+.topic-meta{
+  color:#77817e;font-size:10px;
+  margin-top:10px;display:flex;
+  flex-wrap:wrap;gap:13px;
+}
+.topic-stats{
+  display:flex;align-items:center;
+  gap:17px;color:#929b98;font-size:10px;
+  white-space:nowrap;
+}
+.topic-stat strong{
+  display:block;color:#e9eeeb;
+  font-size:13px;text-align:center;
+  margin-bottom:4px;
+}
+.topic-arrow{color:var(--yellow);font-size:18px;margin-left:3px}
+
+/* LOADING / ERROR */
+.state-message{
+  padding:55px 20px;text-align:center;
+  color:#929b98;font-size:12px;line-height:1.8;
+}
+.loading-mark{
+  width:28px;height:28px;border:2px solid rgba(0,185,154,.2);
+  border-top-color:var(--cyan);border-radius:50%;
+  margin:0 auto 17px;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TOPIC DETAIL */
+#topicDetail{display:none}
+.detail-top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.back-button{
+  background:transparent;border:1px solid var(--line);
+  color:var(--cyan);padding:11px 15px;
+  font-size:10px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;transition:.2s;
+}
+.back-button:hover{
+  background:var(--cyan);color:#08090a;
+}
+.detail-heading{
+  padding:25px 0 28px;
+  border-bottom:1px solid var(--line);
+}
+.detail-heading h2{
+  font-size:clamp(23px,4vw,37px);
+  line-height:1.2;letter-spacing:-.055em;
+  margin:0 0 14px;overflow-wrap:anywhere;
+}
+.detail-heading .topic-meta{margin-top:0}
+.post-list{padding-top:8px}
+.post{
+  display:grid;
+  grid-template-columns:45px minmax(0,1fr);
+  gap:17px;padding:25px 0;
+  border-bottom:1px solid var(--line);
+}
+.post-avatar{
+  width:42px;height:42px;border-radius:50%;
+  object-fit:cover;background:#202728;
+}
+.post-content{min-width:0}
+.post-author{
+  display:flex;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:14px;
+}
+.post-author strong{font-size:12px;color:#f2f2ed}
+.post-author span{font-size:10px;color:#77817e}
+.post-body{
+  color:#c8cfcc;font-size:13px;
+  line-height:1.85;overflow-wrap:anywhere;
+}
+.post-body p{margin:0 0 15px}
+.post-body h1,.post-body h2,.post-body h3{
+  color:#f2f2ed;line-height:1.35;margin:25px 0 12px;
+}
+.post-body h2{font-size:21px}
+.post-body h3{font-size:17px}
+.post-body a{color:var(--cyan);text-decoration:underline}
+.post-body ul,.post-body ol{padding-left:22px}
+.post-body li{margin:7px 0}
+.post-body blockquote{
+  margin:18px 0;padding:12px 17px;
+  border-left:3px solid var(--cyan);
+  background:rgba(0,185,154,.06);color:#aeb8b4;
+}
+.post-body pre{
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  padding:15px;background:#080b0c;
+  border:1px solid var(--line);overflow-x:auto;
+}
+.post-body code{
+  background:#202728;padding:2px 5px;border-radius:3px;
+}
+.post-body img{max-width:100%;height:auto}
+.post-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.post-body td,.post-body th{
+  border:1px solid var(--line);padding:8px;
+}
+.detail-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-top:25px;padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.detail-bottom p{font-size:11px;color:#929b98;line-height:1.7}
 
 /* BOTTOM CTA */
 .forum-bottom{
@@ -223,6 +356,19 @@ footer{
   .forum-button{flex:1}
   .forum-bottom{align-items:flex-start;flex-direction:column;padding:19px}
   .footer-inner{align-items:flex-start;flex-direction:column}
+  .topic-card{
+    grid-template-columns:38px minmax(0,1fr);
+    gap:12px;padding:17px 5px;
+  }
+  .topic-avatar{width:36px;height:36px}
+  .topic-title{font-size:13px}
+  .topic-stats{
+    grid-column:2;justify-content:flex-start;
+    margin-top:3px;gap:15px;
+  }
+  .post{grid-template-columns:34px minmax(0,1fr);gap:12px}
+  .post-avatar{width:33px;height:33px}
+  .post-body{font-size:12px}
 }
 </style>
 </head>
@@ -286,10 +432,13 @@ footer{
     <div class="forum-heading">
       <div class="section-title">
         <span>BLACKLINE COMMUNITY</span>
-        Son tartışmalar
+        <span id="sectionHeading" style="color:inherit;font-size:17px;letter-spacing:-.03em;text-transform:none;margin:0">Son tartışmalar</span>
       </div>
 
       <div class="forum-actions">
+        <button class="forum-button secondary" id="refreshBtn" type="button">
+          Yenile ↻
+        </button>
         <a class="forum-button secondary"
            href="https://blackline.discourse.group/"
            target="_blank" rel="noopener">
@@ -299,24 +448,49 @@ footer{
     </div>
 
     <div class="topic-panel">
+
       <div class="topic-panel-header">
-        <div class="topic-panel-title">Forum konu akışı</div>
+        <div class="topic-panel-title" id="panelTitle">Forum konu akışı</div>
         <div class="topic-panel-label">Discourse Community</div>
       </div>
 
-      <p class="topic-intro">
-        BLACKLINE topluluğunda açılan son konular burada listelenir.
-        Bir başlığa tıklayarak tartışmanın tamamına ulaşabilirsin.
-      </p>
+      <div id="topicListView">
+        <p class="topic-intro">
+          BLACKLINE topluluğunda açılan son konular burada listelenir.
+          Bir başlığa tıklayarak tartışmanın tamamına ulaşabilirsin.
+        </p>
 
-      <div class="discourse-container">
-        <d-topics-list
-          discourse-url="https://blackline.discourse.group"
-          template="complete"
-          per-page="10"
-          embed-class="blackline-topics">
-        </d-topics-list>
+        <div id="topicList" class="topic-list">
+          <div class="state-message">
+            <div class="loading-mark"></div>
+            Forum konuları yükleniyor...
+          </div>
+        </div>
       </div>
+
+      <div id="topicDetail">
+        <div class="detail-top">
+          <button class="back-button" id="backBtn" type="button">← Konu listesine dön</button>
+          <a class="forum-button secondary" id="originalTopicLink"
+             href="https://blackline.discourse.group/"
+             target="_blank" rel="noopener">Discourse üzerinde aç ↗</a>
+        </div>
+
+        <div class="detail-heading">
+          <h2 id="detailTitle"></h2>
+          <div class="topic-meta" id="detailMeta"></div>
+        </div>
+
+        <div class="post-list" id="postList"></div>
+
+        <div class="detail-bottom">
+          <p>Bu tartışmanın tamamına katılmak için BLACKLINE Forum'a giriş yapabilirsin.</p>
+          <a class="forum-button" id="replyLink"
+             href="https://blackline.discourse.group/"
+             target="_blank" rel="noopener">Tartışmaya katıl ↗</a>
+        </div>
+      </div>
+
     </div>
 
     <div class="forum-bottom">
@@ -348,20 +522,397 @@ footer{
 </footer>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+const DISCOURSE = "https://blackline.discourse.group";
 
-const menuBtn = document.getElementById('menuBtn');
-const nav = document.getElementById('nav');
+const topicList = document.getElementById("topicList");
+const topicListView = document.getElementById("topicListView");
+const topicDetail = document.getElementById("topicDetail");
+const panelTitle = document.getElementById("panelTitle");
+const sectionHeading = document.getElementById("sectionHeading");
 
-menuBtn.addEventListener('click', () => {
-  nav.classList.toggle('open');
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+  nav.classList.toggle("open");
 });
 
-nav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => nav.classList.remove("open"));
+});
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function formatDate(date){
+  if(!date) return "Tarih bilinmiyor";
+
+  const parsed = new Date(date);
+  if(Number.isNaN(parsed.getTime())) return "";
+
+  return parsed.toLocaleDateString("tr-TR",{
+    day:"numeric",
+    month:"long",
+    year:"numeric"
   });
+}
+
+function avatarURL(template){
+  if(!template) return "";
+
+  let url = template.replace("{size}","96");
+
+  if(url.startsWith("/")){
+    url = DISCOURSE + url;
+  }
+
+  return url;
+}
+
+function avatarHTML(template, username){
+  const url = avatarURL(template);
+
+  if(!url) return `<div class="topic-avatar"></div>`;
+
+  return `<img class="topic-avatar"
+    src="${escapeHTML(url)}"
+    alt="${escapeHTML(username || "Kullanıcı")}"
+    loading="lazy"
+    onerror="this.style.visibility='hidden'">`;
+}
+
+function setLoading(target, message){
+  target.innerHTML = `
+    <div class="state-message">
+      <div class="loading-mark"></div>
+      ${escapeHTML(message)}
+    </div>`;
+}
+
+function setError(target, message){
+  target.innerHTML = `
+    <div class="state-message">
+      <strong style="color:#ffd800">Bağlantı kurulamadı</strong>
+      <p>${escapeHTML(message)}</p>
+      <button class="forum-button secondary" onclick="loadTopics()">Tekrar dene ↻</button>
+    </div>`;
+}
+
+function getCategoryName(topic, categories){
+  if(topic.category_id && categories[topic.category_id]){
+    return categories[topic.category_id];
+  }
+  return "FORUM";
+}
+
+function renderTopics(data){
+  const topics = data?.topic_list?.topics || [];
+  const categories = {};
+
+  (data?.categories || []).forEach(category => {
+    categories[category.id] = category.name;
+  });
+
+  if(!topics.length){
+    topicList.innerHTML = `
+      <div class="state-message">
+        Henüz görüntülenecek konu bulunamadı.
+      </div>`;
+    return;
+  }
+
+  topicList.innerHTML = topics.map(topic => {
+    const poster = topic.posters?.[0]?.user || {};
+    const username = poster.username || "Üye";
+    const excerpt = topic.excerpt || "";
+    const safeExcerpt = excerpt
+      .replace(/<[^>]*>/g,"")
+      .replace(/&nbsp;/g," ")
+      .trim();
+
+    return `
+      <article class="topic-card"
+        tabindex="0"
+        role="button"
+        aria-label="${escapeHTML(topic.title)} konusunu aç"
+        data-topic-id="${Number(topic.id)}"
+        data-topic-slug="${escapeHTML(topic.slug || "")}">
+
+        ${avatarHTML(poster.avatar_template,username)}
+
+        <div class="topic-main">
+          <div class="topic-category">
+            ${escapeHTML(getCategoryName(topic,categories))}
+          </div>
+
+          <div class="topic-title">${escapeHTML(topic.title)}</div>
+
+          ${safeExcerpt ? `
+            <div class="topic-excerpt">${escapeHTML(safeExcerpt)}</div>
+          ` : ""}
+
+          <div class="topic-meta">
+            <span>${escapeHTML(username)}</span>
+            <span>${formatDate(topic.last_posted_at || topic.created_at)}</span>
+          </div>
+        </div>
+
+        <div class="topic-stats">
+          <div class="topic-stat">
+            <strong>${Number(topic.reply_count || 0)}</strong>
+            Yanıt
+          </div>
+          <div class="topic-stat">
+            <strong>${Number(topic.views || 0)}</strong>
+            Görüntülenme
+          </div>
+          <span class="topic-arrow">→</span>
+        </div>
+      </article>`;
+  }).join("");
+
+  topicList.querySelectorAll(".topic-card").forEach(card => {
+    const open = () => openTopic(
+      Number(card.dataset.topicId),
+      card.dataset.topicSlug
+    );
+
+    card.addEventListener("click",open);
+    card.addEventListener("keydown",event => {
+      if(event.key === "Enter" || event.key === " "){
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+async function loadTopics(){
+  setLoading(topicList,"Forum konuları yükleniyor...");
+
+  try{
+    const response = await fetch(`${DISCOURSE}/latest.json`,{
+      headers:{"Accept":"application/json"}
+    });
+
+    if(!response.ok){
+      throw new Error("Forum sunucusu HTTP " + response.status + " yanıtı verdi.");
+    }
+
+    const data = await response.json();
+    renderTopics(data);
+
+  }catch(error){
+    console.error("BLACKLINE Forum:",error);
+    setError(topicList,"Konular şu anda yüklenemiyor. İnternet bağlantını kontrol edip tekrar deneyebilirsin.");
+  }
+}
+
+/* Discourse HTML içeriğini güvenli biçimde temizle */
+function sanitizePostHTML(html){
+  const template = document.createElement("template");
+  template.innerHTML = html || "";
+
+  const forbidden = [
+    "SCRIPT","STYLE","IFRAME","OBJECT","EMBED",
+    "FORM","INPUT","BUTTON","TEXTAREA","SELECT",
+    "VIDEO","AUDIO","SOURCE"
+  ];
+
+  template.content.querySelectorAll("*").forEach(element => {
+    if(forbidden.includes(element.tagName)){
+      element.remove();
+      return;
+    }
+
+    [...element.attributes].forEach(attribute => {
+      const name = attribute.name.toLowerCase();
+      const value = attribute.value.trim();
+
+      if(name.startsWith("on") || name === "srcdoc"){
+        element.removeAttribute(attribute.name);
+        return;
+      }
+
+      if(name === "href" || name === "src"){
+        if(
+          value.startsWith("javascript:") ||
+          value.startsWith("data:") ||
+          value.startsWith("vbscript:")
+        ){
+          element.removeAttribute(attribute.name);
+        }
+      }
+    });
+
+    if(element.tagName === "A"){
+      element.setAttribute("target","_blank");
+      element.setAttribute("rel","noopener noreferrer");
+    }
+  });
+
+  return template.innerHTML;
+}
+
+function renderPosts(posts){
+  const postList = document.getElementById("postList");
+
+  if(!posts || !posts.length){
+    postList.innerHTML = `
+      <div class="state-message">
+        Bu konuda görüntülenecek mesaj bulunamadı.
+      </div>`;
+    return;
+  }
+
+  postList.innerHTML = posts.map(post => {
+    const username = post.display_username || post.username || "Üye";
+    const avatar = avatarURL(post.avatar_template);
+
+    return `
+      <article class="post">
+        <img class="post-avatar"
+          src="${escapeHTML(avatar)}"
+          alt="${escapeHTML(username)}"
+          loading="lazy"
+          onerror="this.style.visibility='hidden'">
+
+        <div class="post-content">
+          <div class="post-author">
+            <strong>${escapeHTML(username)}</strong>
+            <span>${formatDate(post.created_at)}</span>
+            <span>#${Number(post.post_number || 1)}</span>
+          </div>
+
+          <div class="post-body">
+            ${sanitizePostHTML(post.cooked)}
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+async function openTopic(id,slug){
+  if(!Number.isInteger(id) || id <= 0) return;
+
+  topicListView.style.display = "none";
+  topicDetail.style.display = "block";
+  panelTitle.textContent = "Konu ayrıntıları";
+  sectionHeading.textContent = "Tartışma";
+
+  document.getElementById("detailTitle").textContent = "Konu yükleniyor...";
+  document.getElementById("detailMeta").innerHTML = "";
+  setLoading(document.getElementById("postList"),"Mesajlar yükleniyor...");
+
+  const topicURL = `${DISCOURSE}/t/${encodeURIComponent(slug || "-")}/${id}`;
+
+  document.getElementById("originalTopicLink").href = topicURL;
+  document.getElementById("replyLink").href = topicURL;
+
+  history.pushState({topicId:id,slug:slug || ""},"",`#topic-${id}`);
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try{
+    const response = await fetch(`${DISCOURSE}/t/${id}.json`,{
+      headers:{"Accept":"application/json"}
+    });
+
+    if(!response.ok){
+      throw new Error("Konu yüklenemedi. HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    document.getElementById("detailTitle").textContent =
+      data.title || data.fancy_title || "Forum konusu";
+
+    document.getElementById("detailMeta").innerHTML = `
+      <span>${Number(data.posts_count || 0)} mesaj</span>
+      <span>${Number(data.views || 0)} görüntülenme</span>
+      <span>${Number(data.reply_count || 0)} yanıt</span>
+      <span>${formatDate(data.created_at)}</span>
+    `;
+
+    renderPosts(data.post_stream?.posts || []);
+
+    if(data.slug){
+      document.getElementById("originalTopicLink").href =
+        `${DISCOURSE}/t/${encodeURIComponent(data.slug)}/${id}`;
+      document.getElementById("replyLink").href =
+        `${DISCOURSE}/t/${encodeURIComponent(data.slug)}/${id}`;
+    }
+
+  }catch(error){
+    console.error("BLACKLINE konu:",error);
+
+    document.getElementById("detailTitle").textContent = "Konu açılamadı";
+
+    setError(
+      document.getElementById("postList"),
+      "Konu içeriği alınamadı. Biraz sonra tekrar deneyebilirsin."
+    );
+  }
+}
+
+function showTopicList(updateHistory = true){
+  topicDetail.style.display = "none";
+  topicListView.style.display = "block";
+  panelTitle.textContent = "Forum konu akışı";
+  sectionHeading.textContent = "Son tartışmalar";
+
+  if(updateHistory){
+    history.pushState({},"",location.pathname + location.search);
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("backBtn").addEventListener("click",() => {
+  showTopicList();
 });
+
+window.addEventListener("popstate",event => {
+  if(event.state?.topicId){
+    openTopicFromHistory(event.state.topicId,event.state.slug);
+  }else{
+    showTopicList(false);
+  }
+});
+
+async function openTopicFromHistory(id,slug){
+  await openTopic(id,slug);
+}
+
+/* Sayfa bir konu bağlantısıyla açılmışsa doğrudan konuyu göster */
+function checkInitialRoute(){
+  const match = location.hash.match(/^#topic-(\d+)$/);
+
+  if(match){
+    const id = Number(match[1]);
+    openTopic(id,"");
+  }else{
+    loadTopics();
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click",() => {
+  if(topicDetail.style.display === "block"){
+    showTopicList();
+  }
+  loadTopics();
+});
+
+checkInitialRoute();
 </script>
 
 </body>
